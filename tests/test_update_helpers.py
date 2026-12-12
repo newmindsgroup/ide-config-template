@@ -20,7 +20,7 @@ class Updates(unittest.TestCase):
   import os
   with tempfile.TemporaryDirectory() as d:
    home=Path(d).resolve();existing=home/'existing';existing.mkdir();(existing/'keep').write_text('keep')
-   for destination in [existing,home/'x/../.claude',home/'.codex/child']:
+   for destination in [existing,home/'x/../.claude',home/'.codex/child',home/'.config/opencode/child',home/'.orca/subtree']:
     result=subprocess.run(['bash',str(ROOT/'bootstrap.sh'),'invalid-offline-source',str(destination)],env={**os.environ,'HOME':str(home)},capture_output=True)
     self.assertEqual(result.returncode in (1,2),True,result.stderr)
     self.assertNotIn(b'Cloning into',result.stderr)

@@ -31,6 +31,8 @@ projects/
 .claude/
 .cursor/
 .gemini/
+.opencode/
+.orca/
 .env
 .env.*
 !.env.example

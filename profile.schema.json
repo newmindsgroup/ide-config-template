@@ -72,7 +72,9 @@
           "codex",
           "claude",
           "cursor",
-          "antigravity"
+          "antigravity",
+          "opencode",
+          "orca"
         ]
       },
       "uniqueItems": true

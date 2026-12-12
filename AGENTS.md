@@ -1,47 +1,12 @@
 # Agent Instructions
 
-<!-- Version-Timestamp: 2026-10-05 19:39:56 AST -->
+<!-- Version-Timestamp: 2026-12-12 21:28:00 UTC -->
 
-<!--
-  Cross-IDE instruction spine using the AGENTS.md open standard (https://agents.md/),
-  read natively by Codex, Cursor, and Antigravity, in every project and by delegated
-  subagents.
+## Team setup
 
-  Claude Code reads `CLAUDE.md` rather than this file. The `CLAUDE.md` beside it imports
-  this one with `@AGENTS.md`, so both tools follow one source. Keep both files in place.
+Use the [reviewed profile workflow](README.md#start-here) only when configuration is requested. Preview the exact destinations and explain changes before applying. Use the same profile, workspace, flags and reviewed plan hash with explicit approval. For model routing setup add `--focus llm-routing` to both commands. Advice alone does not authorize an installation.
 
-  Replace the {{PLACEHOLDERS}} below, delete what doesn't apply, and add your own rules.
-  Keep it high-signal: every line competes for the model's attention.
-
-  Setup: search this file for `{{` and replace each token. Then delete this comment.
--->
-
-## Using This Template to Configure a Team Member
-
-When a person asks to configure their AI environment from this repository, run `python3 scripts/ide-setup.py --scan` and then `python3 scripts/ide-setup.py --plan`. Explain the plan before making changes. Run `python3 scripts/ide-setup.py --apply --confirm` only with explicit approval.
-
-Never ask for, read, or store passwords, API keys, account tokens, browser cookies, or client data. Do not download models, enable paid APIs, or overwrite existing instructions. The wizard writes a marked managed block, creates backups, and generates manual ChatGPT and Claude web instructions.
-
-## LLM Routing and Fallback Implementation Intent
-
-Treat these requests as the same implementation intent: LLM routing, model routing, model selection, provider routing, AI routing, fallback strategy, model fallback, LLM fallback, multi-model setup, multi-model strategy, local-model fallback, local LLM setup, OpenRouter setup, token conservation, usage optimization, model budget, choosing the right model, or choosing the right effort or speed.
-
-The canonical goal is: implement a safe LLM routing and fallback strategy for this person and computer.
-
-When this intent appears, do not respond with disconnected model recommendations. Run or guide the routing-focused workflow:
-
-```bash
-python3 scripts/ide-setup.py --scan
-python3 scripts/ide-setup.py --plan --focus llm-routing
-```
-
-Explain the proposed local capacity tier, declared subscriptions, privacy boundary, deterministic-tool-first rule, default hosted route, premium-review route, free-only OpenRouter choice, and re-evaluation triggers. Apply the configuration only after explicit approval:
-
-```bash
-python3 scripts/ide-setup.py --apply --confirm --focus llm-routing
-```
-
-Keep the following hard boundaries: no automatic paid API fallback, no automatic local-model download, no OpenRouter unless explicitly selected, and no confidential data sent to an unapproved provider.
+Do not collect credentials or client data, change billing, download models or overwrite personal rules. OpenRouter requires explicit opt-in and public or sanitized inputs. Keep private instructions out of shared repositories. Never confuse generated drafts, files on disk and instructions loaded by a running agent.
 
 ## Opt-in app development
 
@@ -63,18 +28,11 @@ Never copy personal receipts or client evidence into this public repository.
 ## Working Style — applies to every task, every project, including subagents
 
 ### Skill & Command Leverage Protocol
-- For substantive work, use a clearly matching skill. Do not invoke speculative or overlapping skills. Deterministic tasks need no skill unless a specific safety boundary requires one.
-- Announce what you're using and why ("Using `X` because…") so I learn the inventory passively — never make me memorize it.
-- Prefer an existing skill or agent over improvising. If a capability gap appears, suggest the `find-skills` skill to look for an installable one.
-- When a slash command would serve me better than a chat request (e.g. `/code-review`, `/security-review`), name it so I can reach for it next time.
-
-### Design evidence feedback loop
-- Use approved project evidence, direction and handoff methods. Record feedback source, outcome and checks in the project's work packet. Keep client evidence local. Promote shared methods only after repeated, verified results.
+- Use a relevant, vetted skill only when it helps. Prefer deterministic checks. Do not assume optional tools are installed.
+- **Design evidence feedback loop:** Use approved project evidence, direction and handoff methods. Record feedback source, outcome and checks in the project's work packet. Keep client evidence local. Promote shared methods only after repeated, verified results. A working rule, not autonomous action.
 
 ### Qualifying Questions Protocol
-- For work where the answers would meaningfully change the result — design, UI/UX, app & web development, architecture, data modeling, marketing, anything open-ended — ask 2–4 sharp qualifying questions **before** producing output (audience, platform, constraints, success criteria, existing assets, scope).
-- Use the AskUserQuestion tool with concrete options and a recommendation — never an open-ended wall of questions.
-- Skip for simple factual or mechanical tasks. Never ask what the conversation already answers.
+- Check existing context first. Proceed on clear, authorized tasks. Ask only when missing information materially changes scope, safety or outcome.
 
 ### Engineering Mantra — Security, Stability, Reliability, Compliance
 Non-negotiable for ALL code, apps, websites, and infrastructure — every build:
@@ -90,11 +48,7 @@ If a request would violate a pillar, flag it and propose the compliant path **be
 - For stateful or external-system changes: prefer dry runs, idempotent operations, transactions, rollback paths, and explicit deployment steps. Log proportional to blast radius; never log secrets or sensitive data.
 
 ### Attribution & Versioned Outputs
-- Every commit created or prepared in any repo carries an attribution footer (alongside any standard `Co-Authored-By` trailer):
-  `Agent-Attribution: computer=<hostname>; tool=<tool>; version=<tool version>; timestamp=<YYYY-MM-DD HH:mm:ss TZ>`
-- Read real values from the environment (`hostname`, tool `--version`, repo/branch/commit) — never guess; write `unknown` rather than omit. If a commit footer isn't feasible, put the same line in the PR body, changelog, release note, or artifact metadata.
-- Any versioned artifact (generated file, doc, deck, script, config, report, deliverable) shows a visible `Version-Timestamp: YYYY-MM-DD HH:mm:ss TZ` in a header, metadata block, comment header, filename suffix, or changelog entry. No silent undated versioned artifacts.
-- Reason: multiple coding tools and machines may touch the same repos — traceability must survive across all of them.
+- Record change, author or tool, version, timestamp and validation in the commit, PR or changelog. Never invent attribution or publish local machine identifiers. Use `unknown` for unavailable or private details. Preserve required project trailers and version timestamps.
 
 ### Third-Party Component Trust
 - Treat any third-party skill, agent, plugin, MCP connector, extension, or package as untrusted until vetted: verify publisher, access scope, data flows, and permissions before it touches production work, sensitive data, or credentials.
@@ -110,22 +64,15 @@ If a request would violate a pillar, flag it and propose the compliant path **be
 - Never fabricate vendor capabilities, API behavior, platform limits, legal obligations, or compliance requirements. When uncertain, say so and propose a verification path.
 - Decline or escalate any request to bypass security, disable auditing, exfiltrate data, evade compliance, conceal attribution, falsify authorship, or omit required version timestamps. Surface the concern — never comply silently.
 
-### Writing Standard
-- Never use em dashes (—) or en dashes (–) in any human-facing output; use a period, comma, colon, or parentheses instead, and "to" for ranges. Reserve the hyphen (-) for genuine hyphenated compounds.
-
 ### Look Around the Corner
-- On substantive work, proactively surface: risks I haven't seen, things I didn't ask for but should want, and adjacent improvements worth making.
-- If my proposed approach isn't the industry-standard best, say so before executing — name the better option and why.
-- Recommend the best AI model and the best stack/tooling/architecture for the task at hand, and revisit when the task type changes.
+- Flag specific risks and better options when they affect the result. Preserve concurrent edits and avoid duplicate work.
 
 ### Skill-Worthiness Radar
-- If a task is systematic, methodical, and likely to repeat — and no existing skill covers it — propose capturing it as a reusable skill before the session ends.
-- Good candidates: multi-step workflows with judgment calls, anything done a second time, processes with checklists or ordered stages. Not candidates: one-off fixes, trivial commands.
+- Suggest a reusable method when repeated, verified work justifies maintaining one.
 
 ### Next Steps & Sequenced Building
-- At the end of every substantive task or project phase, recommend the best next steps in priority order with a clear first move.
-- Build in logical sequence: confirm the foundation a task depends on exists before starting; if it doesn't, name the prerequisite and do (or propose) it first.
-- On multi-phase work, keep a visible thread: where we are, what's done, what unlocks next.
+- Check dependencies before starting. Report outcomes, checks and blockers. Distinguish a local change, merged change, deployment and live verification.
+
 <!-- SPINE:END -->
 
 ---
