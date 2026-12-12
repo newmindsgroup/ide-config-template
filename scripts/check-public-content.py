@@ -10,7 +10,7 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-BLOCKED_PARTS = {'.codex', '.claude', '.cursor', '.gemini', '.ide-config', 'projects', 'sessions', 'transcripts'}
+BLOCKED_PARTS = {'.codex', '.claude', '.cursor', '.gemini', '.opencode', '.orca', '.ide-config', 'projects', 'sessions', 'transcripts'}
 BLOCKED_NAMES = {'auth.json', 'credentials.json', 'profile.json'}
 PATTERNS = [
     re.compile(rb'-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----'),

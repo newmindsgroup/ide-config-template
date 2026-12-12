@@ -1,10 +1,10 @@
-# Safe Team Setup for Codex, Claude Code and Cursor
+# Safe Team Setup for Coding Agents
 
-Version-Timestamp: 2026-10-05 19:39:56 AST
+Version-Timestamp: 2026-12-12 21:28:00 UTC
 
 [![Template validation](https://github.com/newmindsgroup/ide-config-template/actions/workflows/validate-agents.yml/badge.svg?branch=main)](https://github.com/newmindsgroup/ide-config-template/actions/workflows/validate-agents.yml)
 
-**One shared working standard. Three coding environments. A setup each teammate controls.**
+**One shared working standard. Managed installs and manual guides. A setup each teammate controls.**
 
 [Quick start](#start-here) · [Setup flow](#how-it-works) · [App destinations](#what-changes) · [Recovery](#preservation-and-recovery) · [Skills and privacy](#skills-and-privacy)
 
@@ -12,7 +12,9 @@ A public, standard-library Python template for adding portable working instructi
 
 **Existing settings, credentials, MCP connections, installed skills and model selectors are not changed.** The wizard adds one marked instruction block. It does not install applications, plugins, hooks or models, or activate paid services.
 
-Latest update: opt-in quality-first app guidance, exact-model access declarations,
+For **Codex + Claude Code + OpenCode + Orca.dev**, set `"ides": ["codex", "claude", "opencode", "orca"]` in your local profile. The first two use managed blocks; the other two generate manual guides. No app installation or login is implied.
+
+Also available: opt-in quality-first app guidance, exact-model access declarations,
 project-local design feedback and current-client verification. See
 [app development routing](docs/app-development-routing.md). Existing profiles remain valid.
 
@@ -31,7 +33,7 @@ flowchart TD
     C --> D{"Review and approve?"}
     D -->|Revise| B
     D -->|Approve| E["4. Apply with explicit confirmation<br/>Validate destinations and create backups"]
-    E --> F["Codex · Claude Code · Cursor<br/>Only selected instruction blocks are added or updated"]
+    E --> F["Selected managed blocks and manual setup guides"]
     F --> G["5. Start a new app session<br/>Verify the instructions were loaded"]
 ```
 
@@ -80,6 +82,8 @@ Prefer the saved-profile workflow above. Running `--plan` and `--apply` without 
 |---|---|---|
 | Codex | `~/.codex/AGENTS.md` | Adds or replaces only this template's marked block. |
 | Claude Code | `~/.claude/CLAUDE.md` | Adds or replaces only this template's marked block. |
+| OpenCode | `~/.ide-config/manual/opencode-AGENTS.md` | Private draft to merge manually after checking fallback rules. |
+| Orca.dev | `~/.ide-config/manual/orca-launch.md` | Manual launcher checklist, not an agent or global policy file. |
 | Cursor with workspace | `<workspace>/.cursor/rules/ide-config-template.mdc` | Creates a rule, or updates its existing managed block. Refuses an unmanaged file with that name. |
 | Cursor without workspace | `~/.ide-config/manual/cursor-user-rules.md` | Produces instructions for manual review and copying. |
 | Optional Antigravity | `~/.gemini/GEMINI.md` | Generates a marked instruction block when selected. Verify support in your app version. |
@@ -88,6 +92,15 @@ Prefer the saved-profile workflow above. Running `--plan` and `--apply` without 
 Claude Code instructions apply to its coding environment, including supported desktop coding sessions. They do not configure general Claude chat, Cowork, or the web account. ChatGPT and Claude web instructions require manual review and copying.
 
 For selected apps, setup honors `CODEX_HOME` and `CLAUDE_CONFIG_DIR`. Explicit `--codex-home` and `--claude-home` paths take precedence. An explicit `--home` ignores environment overrides for isolated rehearsals. Remote hosts, containers and organization-managed policies need their own local review. Project instructions, organization policies and app precedence can override global instructions. Start a new session and check which instructions the app loaded.
+
+### Verify the launch, not just the file
+
+1. **Codex:** a nonempty global `AGENTS.override.md` takes precedence. Setup stops instead of writing a shadowed block. If the override appears later, `--status` reports `shadowed`. Review the override manually rather than deleting it.
+2. **Claude Code:** check `/memory` in a fresh session. This template imports `@AGENTS.md` explicitly for compatibility. Direct project discovery depends on version and settings.
+3. **[OpenCode](https://opencode.ai/docs/rules/):** inspect the active global file (normally `~/.config/opencode/AGENTS.md`). If absent, the app can fall back to `~/.claude/CLAUDE.md`. A new global file replaces that fallback. Keep it if appropriate, otherwise back up your existing instructions and manually merge only approved rules. Never copy personal instructions into a shared project.
+4. **[Orca.dev](https://orca.dev/docs/agents/supported):** use the manual checklist before launch. Default launch arguments may bypass permissions. Choose Manual, inspect custom overrides and [worktree setup](https://orca.dev/docs/model/orca-yaml), then use a new session. An [alternate Codex account](https://orca.dev/docs/agents/codex) may use a different home. Do not copy credentials or overwrite managed account directories.
+
+Use a disposable repository with a unique harmless project rule. Open a fresh session in each intended client and check that the project rule and a known global rule are both present, without revealing private contents. Check effective approvals separately. A path scan is not an account or permission check. Manual files are regenerable drafts, not tracked installs; removal does not undo edits you made yourself.
 
 Native references: [Codex AGENTS.md](https://developers.openai.com/codex/guides/agents-md/), [Claude Code memory](https://code.claude.com/docs/en/memory), [Cursor rules](https://cursor.com/docs/context/rules).
 

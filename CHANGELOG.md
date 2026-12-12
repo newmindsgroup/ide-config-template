@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+Version-Timestamp: 2026-12-12 21:28:00 UTC
+
+- Add optional OpenCode rules and Orca.dev launcher guides as manual outputs only.
+- Refuse shadowed Codex setups, check status and keep the Claude project import.
+- Streamline project guidance, protect additional runtime paths and test manual-only setups.
+
 ## 1.6.0 (2026-10-05, prepared)
 
 Version-Timestamp: 2026-10-05 19:39:56 AST

@@ -29,6 +29,42 @@ class Lifecycle(unittest.TestCase):
         return w.make_plan(self.profile, self.machine, 'general')
     def cli(self, *args):
         return subprocess.run([sys.executable,str(ROOT/'scripts/ide-setup.py'),'--home',str(self.home),'--profile',str(self.profile_file),*args],capture_output=True,text=True)
+    def test_manual_agents_dont_shadow_claude_or_change_launcher(self):
+        self.profile_file.write_text(json.dumps({'ides':['opencode','orca'],'privacy':'confidential'}))
+        fallback = self.home/'.claude/CLAUDE.md'
+        fallback.parent.mkdir()
+        fallback.write_bytes(b'Preserve fallback')
+        preview = self.cli('--plan')
+        self.assertEqual(preview.returncode,0,preview.stderr)
+        self.assertFalse((self.home/'.ide-config').exists())
+        args = ('--apply','--confirm','--expect-plan-sha256',json.loads(preview.stdout)['plan_sha256'])
+        result = self.cli(*args)
+        self.assertEqual(result.returncode,0,result.stderr)
+        manual = self.home/'.ide-config/manual'
+        self.assertIn('confidential',(manual/'opencode-AGENTS.md').read_text())
+        self.assertIn('Agent Permissions: choose Manual',(manual/'orca-launch.md').read_text())
+        self.assertFalse((self.home/'.config/opencode').exists())
+        self.assertFalse((self.home/'.orca').exists())
+        self.assertEqual(fallback.read_bytes(),b'Preserve fallback')
+        self.assertEqual(w.installation_status(self.home)['destinations'],[])
+        self.assertTrue(all(c['action']=='unchanged' for c in json.loads(self.cli('--plan').stdout)['changes']))
+
+    def test_override_prevents_misleading_codex_install_and_status(self):
+        self.profile_file.write_text(json.dumps({'ides':['codex']}))
+        override = self.home/'.codex/AGENTS.override.md'
+        override.parent.mkdir()
+        override.write_text('Local only')
+        self.assertIn('shadows',self.cli('--plan').stderr)
+        self.assertNotEqual(self.cli('--apply','--confirm').returncode,0)
+        self.assertFalse((self.home/'.ide-config').exists())
+        self.assertEqual(override.read_text(),'Local only')
+        override.write_text('')
+        self.assertEqual(self.cli('--apply','--confirm').returncode,0)
+        override.write_text('Local only')
+        result = self.cli('--status')
+        self.assertEqual(result.returncode,1)
+        self.assertEqual(json.loads(result.stdout)['destinations'][0]['state'],'shadowed')
+
     def test_quality_profile_apply_disable_and_remove_preserve_user_bytes(self):
         self.profile.update(app_quality_first=True, sol_current_available=True,
                             opus_current_available=True, claude_extra_usage_off=True,
