@@ -11,7 +11,7 @@ File tests and CI establish installer behavior. Each computer still needs an app
 3. If your Codex CLI offers `codex debug prompt-input`, inspect it locally in that disposable project. It can display private context; never post the output publicly. Check for a distinctive non-secret phrase from the generated block. Do not enable a paid model call merely to test file discovery.
 4. Preview removal, remove, and verify that a fresh session no longer includes the template block. Reapply only if desired.
 
-Native evidence for this release: Codex CLI 0.154.0 on macOS successfully loaded the generated global instructions using `debug prompt-input` with an isolated temporary home. No credentials were copied and no model request was made. This does not establish desktop acceptance on every machine.
+Historical evidence, not a test of this revision: Codex CLI 0.154.0 on macOS successfully loaded the generated global instructions using `debug prompt-input` with an isolated temporary home. No credentials were copied and no model request was made. This does not establish desktop acceptance on every machine.
 
 ## Claude Code
 
@@ -21,6 +21,10 @@ Native evidence for this release: Codex CLI 0.154.0 on macOS successfully loaded
 4. Preview removal and confirm the marked block disappears while your existing instructions remain. Start a new session for each comparison.
 
 General Claude chat and Cowork are not configured by this adapter. Claude Code app-level acceptance is still a per-computer check, not a completed result recorded by this repository.
+
+## OpenCode and Orca.dev
+
+Only private drafts are produced. Follow [the launch checks](../README.md#verify-the-launch-not-just-the-file) for each selected client, account and host. Confirm the correct fallback or manually merged instructions in a fresh OpenCode session. For Orca, review permission mode, custom arguments, worktree hooks and the active agent account before starting a new session. Reject unexpected bypass settings. Do not count a generated file or successful scan as acceptance.
 
 ## Cursor
 

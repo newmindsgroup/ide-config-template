@@ -29,9 +29,7 @@ Never copy personal receipts or client evidence into this public repository.
 
 ### Skill & Command Leverage Protocol
 - Use a relevant, vetted skill only when it helps. Prefer deterministic checks. Do not assume optional tools are installed.
-
-### Design evidence feedback loop
-- Use approved project evidence, direction and handoff methods. Record feedback source, outcome and checks in the project's work packet. Keep client evidence local. Promote shared methods only after repeated, verified results.
+- **Design evidence feedback loop:** Use approved project evidence, direction and handoff methods. Record feedback source, outcome and checks in the project's work packet. Keep client evidence local. Promote shared methods only after repeated, verified results. A working rule, not autonomous action.
 
 ### Qualifying Questions Protocol
 - Check existing context first. Proceed on clear, authorized tasks. Ask only when missing information materially changes scope, safety or outcome.

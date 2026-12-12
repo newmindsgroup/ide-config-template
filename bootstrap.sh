@@ -13,7 +13,7 @@ from pathlib import Path
 import sys
 path = Path(sys.argv[1]).expanduser().resolve()
 home = Path(sys.argv[2]).resolve()
-for name in (".claude", ".codex", ".cursor", ".gemini"):
+for name in (".claude", ".codex", ".cursor", ".gemini", ".config/opencode", ".opencode", ".orca", ".ide-config"):
     forbidden = (home / name).resolve()
     if path == forbidden or forbidden in path.parents:
         raise SystemExit("ERROR - choose a source directory outside live IDE configuration")
