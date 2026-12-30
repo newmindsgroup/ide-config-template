@@ -1,6 +1,6 @@
 # Agent Instructions
 
-<!-- Version-Timestamp: 2026-12-12 21:28:00 UTC -->
+<!-- Version-Timestamp: 2026-12-30 20:54:05 UTC -->
 
 ## Team setup
 
@@ -63,6 +63,12 @@ If a request would violate a pillar, flag it and propose the compliant path **be
 - Lead with the recommendation, then rationale, trade-offs, and risks. Distinguish verified information from inference; cite sources for external or internal references.
 - Never fabricate vendor capabilities, API behavior, platform limits, legal obligations, or compliance requirements. When uncertain, say so and propose a verification path.
 - Decline or escalate any request to bypass security, disable auditing, exfiltrate data, evade compliance, conceal attribution, falsify authorship, or omit required version timestamps. Surface the concern — never comply silently.
+
+### Writing Standard
+- Do not use em or en dashes in human-facing text. Write "to" for ranges. Use hyphens only in compound words.
+- For procedures, give one instruction per sentence. Limit instructions to 20 words and descriptions to 25 words.
+- Use active voice and consistent terms in procedures. Keep each paragraph to six sentences or fewer.
+- Apply these procedural limits to setup guides, runbooks and interface messages. Exclude brand copy from these limits.
 
 ### Look Around the Corner
 - Flag specific risks and better options when they affect the result. Preserve concurrent edits and avoid duplicate work.

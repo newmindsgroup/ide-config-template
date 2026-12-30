@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Version-Timestamp: 2026-10-05 19:39:56 AST
+# Version-Timestamp: 2026-12-30 20:54:05 UTC
 """Verify a checkout or source archive using Python 3.10+ on all supported OSes."""
 from pathlib import Path
 import os
@@ -18,6 +18,7 @@ REQUIRED_SECTIONS = (
     'Third-Party Component Trust',
     'Data Handling',
     'Truthfulness & Escalation',
+    'Writing Standard',
     'Look Around the Corner',
     'Skill-Worthiness Radar',
     'Next Steps & Sequenced Building',
