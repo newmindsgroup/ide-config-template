@@ -2,8 +2,10 @@
 
 ## Unreleased
 
-Version-Timestamp: 2026-12-12 21:28:00 UTC
+Version-Timestamp: 2026-12-30 20:54:05 UTC
 
+- Restore the shared Writing Standard in project instructions, managed IDE blocks and manual instruction drafts.
+- Verify that the standard stays inside the shared section and matches each generated instruction format.
 - Add optional OpenCode rules and Orca.dev launcher guides as manual outputs only.
 - Refuse shadowed Codex setups, check status and keep the Claude project import.
 - Streamline project guidance, protect additional runtime paths and test manual-only setups.

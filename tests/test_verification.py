@@ -1,4 +1,4 @@
-# Version-Timestamp: 2026-10-05 19:39:56 AST
+# Version-Timestamp: 2026-12-30 20:53:25 UTC
 """Portable verification dispatch and structural regression checks."""
 import importlib.util
 from contextlib import redirect_stderr, redirect_stdout
@@ -17,6 +17,15 @@ spec.loader.exec_module(verifier)
 
 
 class Verification(unittest.TestCase):
+    def test_writing_standard_must_be_in_shared_section(self):
+        original = (ROOT / 'AGENTS.md').read_text(encoding='utf-8')
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            changed = original.replace('### Writing Standard', '### Other guidance')
+            (root / 'AGENTS.md').write_text(changed + '\n### Writing Standard\n', encoding='utf-8')
+            with self.assertRaisesRegex(ValueError, 'Writing Standard'):
+                verifier.check_spine(root)
+
     def test_spine_requires_sections_inside_ordered_markers(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

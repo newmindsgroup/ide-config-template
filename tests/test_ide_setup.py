@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Behavior checks for the public team setup wizard.
 
-Version-Timestamp: 2026-11-10 08:56:06 AST
+Version-Timestamp: 2026-12-30 20:53:25 UTC
 """
 
 from __future__ import annotations
@@ -370,6 +370,34 @@ def test_current_general_routes_require_exact_access_and_do_not_activate_candida
     assert "candidate" in route["complex_review"].lower()
     assert "Fable 5.2" in route["complex_review"]
     assert "approval" in route["review_evidence"].lower()
+
+
+def test_writing_standard_matches_shared_rules_in_each_instruction_output():
+    module = wizard_module()
+    with tempfile.TemporaryDirectory() as tmp:
+        home = Path(tmp).resolve()
+        source = home / "input.json"
+        source.write_text(json.dumps({"ides": sorted(module.IDE_NAMES)}), encoding="utf-8")
+        profile = module.read_profile(source, False)
+        machine = {"platform": "test", "architecture": "test", "ram_gb": 16,
+                   "free_disk_gb": 25, "tools": {}, "recommended_local_tier": "none"}
+        plan = module.make_plan(profile, machine, "general")
+        roots = {ide: home / ("." + ide) for ide in ("codex", "claude", "antigravity")}
+        outputs = module.planned_changes(profile, plan, home, home, roots)
+        expected = {"AGENTS.md", "CLAUDE.md", "GEMINI.md", "ide-config-template.mdc",
+                    "opencode-AGENTS.md", "chatgpt-custom-instructions.md",
+                    "claude-web-project-instructions.md"}
+        docs = {path.name: data.decode() for path, data in outputs.items() if path.name in expected}
+        assert set(docs) == expected
+        manual = module.planned_changes(profile, plan, home, None, roots)
+        docs["cursor"] = manual[home / ".ide-config/manual/cursor-user-rules.md"].decode()
+        text = (ROOT / "AGENTS.md").read_text(encoding="utf-8")
+        heading = "### Writing Standard"
+        assert text.count(heading) == 1
+        rules = text.split(heading, 1)[1].split("\n### ", 1)[0].strip()
+        assert "20 words" in rules and "25 words" in rules and "brand copy" in rules
+        for name, document in docs.items():
+            assert document.count(heading) == 1 and rules in document, name
 
 
 if __name__ == "__main__":
